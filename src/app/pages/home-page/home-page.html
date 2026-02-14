@@ -1,0 +1,78 @@
+<div class="container">
+
+    <!-- MODAL:START -->
+<!-- modal fade -->
+<div class="modal fade" id="pokemonModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered w-75">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div class="d-flex w-100 justify-content-center" >
+            <h3>
+                {{pokemon().name.toUpperCase()}}
+            </h3>
+            <!-- <h5 class="modal-title ">
+            </h5> -->
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+            <div class="col">
+                <img [src]="pokemon().imageUrl" style="width: 14rem;" [alt]="pokemon().name">    
+            </div>
+            <div class="col">
+                <div class="row">
+ 
+                    <label class="pt-3"><strong>Height: </strong> {{pokemon().height}} </label>
+                    <label class="pt-3"><strong>Weight: </strong> {{pokemon().weight}} </label>
+                    <app-pokemon-types class="pt-3" [type1]="pokemon().type1" [type2]="pokemon().type2" />
+                </div>
+                
+            </div>
+        </div>
+     <div class="row mt-2">
+                    <div class="w-100 d-flex justify-content-center">
+                        <h4>BASE STATS</h4>
+                    </div>
+                    <div class="col">
+                        @for(stat of pokemon().stats; track stat.name ){
+                            <label class="w-50"><strong>{{stat.name.toUpperCase()}}: </strong>{{stat.base}}</label>
+                        }
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="w-100 d-flex justify-content-center">
+                        <h4>ABILITIES</h4>
+                    </div>
+                    <div class="col">
+                        @for(ability of pokemon().abilities; track ability.name ){
+                            <label class="w-50"><strong>{{ability.name.toUpperCase()}} {{ability.isHidden?'(HIDDEN)':''}}</strong></label>
+                        }
+                    </div>
+                </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary w-100" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+    <!-- MODAL:END -->
+
+    <div class="d-flex gap-2 flex-wrap py-5">
+   
+            @for(pokemon of pokemonList().results; track pokemon.name){
+                
+                    <app-pokemon-preview-card  [pokemon]="pokemon" (changeFavoriteStatus)="changeFavoriteStatus($event)" (getPokemon)="getPokemon($event)" />
+                
+                    
+            }@empty {
+                <h2>EMPTY</h2>
+            }
+        
+    </div>
+@if(pokemonList().count){
+    <app-pagination [totalItems]="pokemonList().count" />
+}
+</div>

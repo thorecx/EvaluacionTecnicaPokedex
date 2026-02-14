@@ -1,0 +1,15 @@
+<div class="types-container">
+  <div 
+    class="types" 
+    [style.background-color]="getColor(type1)">
+    {{ formatType(type1) }}
+  </div>
+
+  @if(type2){
+      <div 
+        class="types" 
+        [style.background-color]="getColor(type2)">
+        {{ formatType(type2) }}
+      </div>
+  }
+</div>

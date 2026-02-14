@@ -1,0 +1,79 @@
+<div class="container">
+
+<div class="modal fade" id="nicknameModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered w-75">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div class="d-flex w-100 justify-content-center" >
+            <h3>
+                EDIT NICKNAME
+            </h3>
+            <!-- <h5 class="modal-title ">
+            </h5> -->
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <!-- <div class="row">
+            <div class="col">
+                <img [src]="pokemon().imageUrl" style="width: 14rem;" [alt]="pokemon().name">    
+            </div>
+            <div class="col">
+                <div class="row">
+ 
+                    <label class="pt-3"><strong>Height: </strong> {{pokemon().height}} </label>
+                    <label class="pt-3"><strong>Weight: </strong> {{pokemon().weight}} </label>
+                    <app-pokemon-types class="pt-3" [type1]="pokemon().type1" [type2]="pokemon().type2" />
+                </div>
+                
+            </div>
+        </div>
+     <div class="row mt-2">
+                    <div class="w-100 d-flex justify-content-center">
+                        <h4>BASE STATS</h4>
+                    </div>
+                    <div class="col">
+                        @for(stat of pokemon().stats; track stat.name ){
+                            <label class="w-50"><strong>{{stat.name.toUpperCase()}}: </strong>{{stat.base}}</label>
+                        }
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="w-100 d-flex justify-content-center">
+                        <h4>ABILITIES</h4>
+                    </div>
+                    <div class="col">
+                        @for(ability of pokemon().abilities; track ability.name ){
+                            <label class="w-50"><strong>{{ability.name.toUpperCase()}} {{ability.isHidden?'(HIDDEN)':''}}</strong></label>
+                        }
+                    </div>
+                </div> -->
+       <div class="mb-3">
+    <label for="nickname" class="form-label">Nickname</label>
+    <input type="text" [(ngModel)]="alias" class="form-control mb-2" placeholder="add a nickname to your pokemon"  id="nickname" aria-describedby="nick...">
+@if(validationMsg().length){
+    <div class="alert alert-danger" role="alert">
+  {{validationMsg()}}
+</div>  
+}
+</div>
+            </div>
+      <div class="modal-footer">
+        <button class="btn btn-success w-100" (click)="saveAlias()">SAVE</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+ <div class="d-flex gap-2 flex-wrap py-5">
+        @if(pokemonFavorites.length){
+            @for(pokemon of pokemonFavorites; track pokemon.name){
+                    <app-pokemon-preview-card (editNick)="openModal($event)" (changeFavoriteStatus)="changeFavoriteStatus($event)" [pokemon]="pokemon"/>
+            }@empty {
+                <h2>EMPTY</h2>
+            }
+        }
+    </div>
+
+</div>

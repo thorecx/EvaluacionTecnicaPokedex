@@ -1,0 +1,1 @@
+export const MAX_POKEMON_BY_PAGE = 30;

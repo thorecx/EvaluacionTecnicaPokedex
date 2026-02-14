@@ -1,0 +1,31 @@
+
+
+<div class="card" style="width: 15rem;" >
+<div class="card-header d-flex justify-content-between">
+
+    <div class="w-100 d-flex justify-content-between" >
+        <strong class="pointer" (click)="showPokemon()">
+            {{pokemon.alias?pokemon.alias.toUpperCase():pokemon.name.toUpperCase()}}
+        </strong>
+        @if(pokemon.createdAt){
+            <div class="pointer scale mx-2" (click)="handleEdit()">
+                <img src="edit.svg" width="24" alt="Editar Alias" />
+            </div>
+        }
+    </div>
+        <div class="pointer scale" (click)="handleFavoriteStatus($event)">
+            @if(isFavorite){
+                <img src="full-star.svg" width="20" />
+            }@else {
+             <img src="empty-star.svg" width="20" />
+            }
+        </div>
+  
+    <!-- <button (click)="handleFavoriteStatus($event)" class="btn btn-primary" [class.btn-primary]="!isFavorite" [class.btn-success]="isFavorite">{{isFavorite?'Favorito':'No Favorito'}}</button> -->
+</div>
+<div class="card-body">
+    @if(pokemon.image){
+        <img [src]="pokemon.image" class="pointer" (click)="showPokemon()" style="width: 12rem; height: 12rem;" [alt]="pokemon.name">
+    }
+</div>
+</div>
